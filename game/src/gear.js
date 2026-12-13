@@ -3,9 +3,9 @@
 // see it; the auger's walk-and-drill time; a thermos for one more hour on the ice.
 
 export const LURES = {
-  teardrop: { name: 'Teardrop jig + waxworm', short: 'Teardrop jig', sink: 0.55, flash: 0.55, glow: 0, price: 0 },
-  spoon: { name: 'Brass flutter spoon', short: 'Flutter spoon', sink: 1.15, flash: 1.45, glow: 0, price: 16 },
-  glow: { name: 'Glow jig + minnow head', short: 'Glow jig', sink: 0.75, flash: 0.75, glow: 1, price: 12 },
+  teardrop: { name: 'Teardrop jig + waxworm', short: 'Teardrop jig', sink: 0.9, flash: 0.55, glow: 0, price: 0 },
+  spoon: { name: 'Brass flutter spoon', short: 'Flutter spoon', sink: 1.7, flash: 1.45, glow: 0, price: 16 },
+  glow: { name: 'Glow jig + minnow head', short: 'Glow jig', sink: 1.05, flash: 0.75, glow: 1, price: 12 },
 };
 
 export const LINES = {
@@ -39,7 +39,7 @@ export function startingKit() {
 
 /** Sink speed of the lure on the line, metres a second. */
 export function sinkSpeed(kit) {
-  return LURES[kit.lure].sink * (kit.tungsten ? 1.7 : 1);
+  return LURES[kit.lure].sink * (kit.tungsten ? 1.7 : 1); // tungsten: see SHOP_ITEMS
 }
 
 /** The next owned lure or line after the one in use, for the cycle keys. */

@@ -100,6 +100,18 @@ function runGame() {
     screen = 'play';
     playedSeconds = 0;
     say(session, 'Day 1 at Weed Flats. Hold Space to let the jig down.', 4);
+    // Play-test starts: ?debug&minute=990&spot=point&lure=spoon&line=8lb
+    if (params.has('debug')) {
+      if (params.get('minute')) session.minute = Number(params.get('minute'));
+      if (params.get('spot')) session.spot = params.get('spot');
+      for (const key of ['lure', 'line']) {
+        const id = params.get(key);
+        if (id) {
+          session.kit.owned.add(id);
+          session.kit[key] = id;
+        }
+      }
+    }
   }
 
   // ?debug exposes a read-only probe for automated play-tests.

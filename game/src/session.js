@@ -76,7 +76,8 @@ export function setHook(session) {
     fish.state = 'leave';
     fish.cooldown = 14;
     fish.bite = null;
-    session.stats.early += 1;
+    if (verdict === 'early') session.stats.early += 1;
+    else session.stats.late += 1;
     say(session, verdict === 'early' ? `Too early: the ${s.name.toLowerCase()} only tasted it.` : `Missed it: the ${s.name.toLowerCase()} spat the hook.`);
     scatter(session.school, session.rig, 1.2);
   }

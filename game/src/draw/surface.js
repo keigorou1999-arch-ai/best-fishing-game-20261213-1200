@@ -32,6 +32,14 @@ export function drawSnowAndIce(ctx, light, spotName) {
     ctx.ellipse(x + 20, ROWS.iceTop - 4, 38, 5, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+  // Boot prints from the shanty door out to the bucket.
+  ctx.fillStyle = shade;
+  for (let i = 0; i < 12; i += 1) {
+    const x = 214 + i * 17;
+    ctx.beginPath();
+    ctx.ellipse(x, ROWS.snowTop + 6 + (i % 2) * 5, 5, 1.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
   // Clear ice: layered, with cracks and trapped bubbles.
   const ice = ctx.createLinearGradient(0, ROWS.iceTop, 0, ROWS.waterTop);
   ice.addColorStop(0, mix('#b9d2d6', '#4d6170', 1 - light));

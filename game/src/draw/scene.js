@@ -58,7 +58,7 @@ export function drawScene(ctx, session, time, { hints = false, hud = true } = {}
     const heading = fish.heading >= 0 ? 1 : -1;
     if (fish.state === 'bite' || fish.state === 'inspect') px = HOLE_X - heading * (len / 2 + (fish.state === 'bite' ? 1 : 9));
     const bend = Math.sin(fish.phase * 2.4) * (fish.state === 'leave' ? 0.8 : 0.35);
-    drawFish(ctx, fish.id, px, py, len, heading, { bend, dark: darkAt(fish.depth, scale.deepest, light), seed: fish.uid * 13 });
+    drawFish(ctx, fish.id, px, py, len, heading, { bend, alpha: fish.fade ?? 1, dark: darkAt(fish.depth, scale.deepest, light), seed: fish.uid * 13 });
   }
 
   const signal = fishOnLure ? biteSignal(fishOnLure.bite) : { dip: 0, slack: 0, label: '' };

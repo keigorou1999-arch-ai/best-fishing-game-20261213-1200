@@ -35,7 +35,7 @@ export const MOVE_MINUTES_POWER = 10;
 /** The rig. */
 export const RIG = {
   rodLiftMetres: 0.55, // how far the rod tip lifts the lure at full lift
-  reelSpeed: 0.95, // metres a second of line wound in while the handle turns
+  reelSpeed: 1.5, // metres a second of line wound in while the handle turns
   pauseStill: 0.05, // rod-tip speed (lift units a second) under which the lure counts as still
 };
 

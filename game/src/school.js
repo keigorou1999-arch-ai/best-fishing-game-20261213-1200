@@ -31,16 +31,17 @@ function holdAt(fish, spotId) {
 function targetCount(spotId, hour) {
   let sum = 0;
   for (const [id, w] of Object.entries(SPOTS[spotId].fish)) sum += w * activity(id, hour);
-  return Math.max(1, Math.min(7, Math.round(1 + sum * 2.3)));
+  return Math.max(2, Math.min(8, Math.round(2 + sum * 2.6)));
 }
 
-function spawnFish(school, spotId, hour, random) {
+/** Adds one fish: at the edge of the view swimming in, or (`anywhere`) fading up out of the dark water. */
+function spawnFish(school, spotId, hour, random, anywhere = false) {
   const weights = {};
   for (const [id, w] of Object.entries(SPOTS[spotId].fish)) weights[id] = w * (0.25 + activity(id, hour));
   const id = pickWeighted(random, weights);
   if (id === null) return;
   const side = random.chance(0.5) ? -1 : 1;
-  const x = side * random.range(VIEW_HALF_M - 1.5, VIEW_HALF_M);
+  const x = anywhere ? side * random.range(1.5, VIEW_HALF_M - 1) : side * random.range(VIEW_HALF_M - 1.5, VIEW_HALF_M);
   const fish = {
     uid: school.nextId++,
     id,
@@ -54,6 +55,7 @@ function spawnFish(school, spotId, hour, random) {
     timer: 0,
     cooldown: random.range(0, 2),
     phase: random() * 6.28,
+    fade: anywhere ? 0 : 1,
     bite: null,
   };
   fish.depth = holdAt(fish, spotId);
@@ -67,7 +69,7 @@ function biteRate(fish, ctx) {
   const line = Math.min(1.35, Math.max(0.08, 1 - s.lineShy * LINES[ctx.kit.line].shy));
   const fussy = ctx.rig.onBed && !['perch', 'whitefish', 'burbot'].includes(fish.id) ? 0.4 : 1;
   const dark = LURES[ctx.kit.lure].glow > 0 && ctx.light < 0.4 ? 1.35 : 1;
-  return 1.3 * lure * line * fussy * dark * (0.2 + activity(fish.id, ctx.hour));
+  return 3.4 * lure * line * fussy * dark * (0.2 + activity(fish.id, ctx.hour));
 }
 
 /**
@@ -78,18 +80,28 @@ function biteRate(fish, ctx) {
 export function stepSchool(school, ctx, dt) {
   const { spotId, hour, light, rig, kit, random, busy } = ctx;
   const events = [];
+  // A fresh hole starts with the fish already around it; later ones swim in or rise out of the dark.
+  if (!school.stocked) {
+    school.stocked = true;
+    for (let i = targetCount(spotId, hour); i > 0; i -= 1) spawnFish(school, spotId, hour, random, true);
+  }
   school.spawnIn -= dt;
   if (school.spawnIn <= 0) {
-    school.spawnIn = random.range(1.6, 4.2);
-    if (school.fish.length < targetCount(spotId, hour)) spawnFish(school, spotId, hour, random);
+    school.spawnIn = random.range(1.2, 3.2);
+    if (school.fish.length < targetCount(spotId, hour)) spawnFish(school, spotId, hour, random, random.chance(0.5));
   }
   const lureX = 0; // the lure hangs straight under the hole
-  const lureFlash = rig.flash * (LURES[kit.lure].glow > 0 ? 0.9 + 0.6 * (1 - light) : 0.35 + 0.65 * light);
+  const glows = LURES[kit.lure].glow > 0;
 
   let biting = school.fish.some((f) => f.state === 'bite');
   for (const fish of school.fish) {
     const s = SPECIES[fish.id];
     fish.phase += dt * (fish.state === 'cruise' ? 2.2 : 3.6);
+    fish.fade = Math.min(1, fish.fade + dt * 0.6);
+    // How far off this fish sees the lure's flash: a glow jig shines in the dark, and walleye and
+    // burbot eyes are made for low light.
+    const sight = glows ? 0.9 + 0.6 * (1 - light) : Math.max(s.lowLight ?? 0, 0.35 + 0.65 * light);
+    const lureFlash = rig.flash * sight;
     fish.cooldown = Math.max(0, fish.cooldown - dt);
     const dx = lureX - fish.x;
     const dd = rig.lureDepth - fish.depth;
@@ -103,7 +115,7 @@ export function stepSchool(school, ctx, dt) {
         if (random.chance(0.45)) fish.state = 'gone';
         else fish.heading = -Math.sign(fish.x);
       }
-      const reach = s.notice * (0.45 + 0.85 * Math.min(1.6, lureFlash));
+      const reach = s.notice * (0.8 + 0.9 * Math.min(1.6, lureFlash));
       if (lureIn && fish.cooldown === 0 && dist < reach && Math.abs(dd) < 3.5 && random.chance(dt * 2.2 * (0.3 + activity(fish.id, hour)))) {
         fish.state = 'approach';
       }

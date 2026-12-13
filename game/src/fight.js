@@ -11,7 +11,7 @@ import { LINES } from './gear.js';
 export function createFight(fish, depth, bedFn, random) {
   const s = SPECIES[fish.id];
   const power = s.power * Math.pow(0.35 + fish.kg, 0.62);
-  const stamina = s.stamina * Math.sqrt(0.4 + fish.kg) * 2.2;
+  const stamina = s.stamina * Math.sqrt(0.4 + fish.kg) * 1.6;
   return {
     id: fish.id,
     kg: fish.kg,
@@ -62,7 +62,7 @@ export function stepFight(f, reeling, lineId, dt, random) {
   } else {
     if (f.mode === 'run') {
       tension = pull * FIGHT.rodGive;
-      f.depth = Math.min(f.bedFn(f.x) - 0.1, f.depth + (0.55 + f.power * 0.6) * dt);
+      f.depth = Math.min(f.bedFn(f.x) - 0.1, f.depth + (0.35 + f.power * 0.45) * dt);
       f.stamina = Math.max(0, f.stamina - dt * pull * 0.5);
     } else {
       tension = pull * 0.4;

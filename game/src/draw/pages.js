@@ -64,17 +64,24 @@ function button(ctx, label, x, y, w, h, enabled = true) {
 }
 
 export function drawTitle(ctx, best) {
-  text(ctx, 'Thin Line', 60, 118, 'bold 70px Georgia, serif', '#1f242c');
-  text(ctx, 'Ice fishing on Hollow Pine Lake', 64, 152, 'italic 26px Georgia, serif', '#1f242c');
+  // The name on the open sky to the right of the shanty and the angler.
+  text(ctx, 'Thin Line', 1230, 104, 'bold 76px Georgia, serif', '#1f242c', 'right');
+  text(ctx, 'Ice fishing on Hollow Pine Lake', 1230, 142, 'italic 26px Georgia, serif', '#1f242c', 'right');
+  // The how-to on a sheet of paper held up over the water.
+  const X = 610;
+  const Y = 380;
+  paper(ctx, X, Y, 620, 250);
   const lines = [
     'Five winter days. Drill a hole, drop a jig, read the rod tip.',
-    'Perch tap before they take; walleye lift the jig and the line goes slack;',
-    'pike thump. Set the hook on the right sign, wind while the fish tires,',
-    'and the bait shack pays by the kilo at dusk.',
+    'Perch tap before they take. Walleye lift the jig and the line',
+    'goes slack. Pike thump. Set the hook on the right sign, let it',
+    'run, wind while it tires, and weigh it on the hand scale.',
+    "At dusk Odda's Bait Shack pays by the kilo.",
   ];
-  lines.forEach((l, i) => text(ctx, l, 64, 186 + i * 21, '17px Georgia, serif', 'rgba(31,36,44,0.85)'));
-  text(ctx, 'Click or press Enter to walk out onto the ice', 64, 292 - 0, 'bold 18px Georgia, serif', '#7a2a1a');
-  if (best > 0) text(ctx, `Best day so far: $${best.toFixed(2)}`, 64, 230 + 86, 'italic 15px Georgia, serif', 'rgba(31,36,44,0.75)');
+  // Baselines sit on the sheet's rules (every 24 px from 60).
+  lines.forEach((l, i) => text(ctx, l, X + 28, Y + 56 + i * 24, '18px Georgia, serif'));
+  text(ctx, 'Click or press Enter to walk out onto the ice', X + 28, Y + 200, 'bold 19px Georgia, serif', RED);
+  text(ctx, best > 0 ? `Best day so far: $${best.toFixed(2)}` : 'Space line out · mouse jig · click set · hold wind', X + 28, Y + 224, 'italic 15px Georgia, serif', FADED);
   return [{ id: 'start', x: 0, y: 0, w: VIEW.width, h: VIEW.height }];
 }
 

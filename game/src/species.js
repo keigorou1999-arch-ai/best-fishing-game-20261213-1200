@@ -7,6 +7,7 @@
  * `band`: the depth the fish holds, metres above the bed ("bed") or below the ice ("ice").
  * `lures`: how keen it is on each lure (1 is its favourite). `lineShy`: how much a heavy line puts it off.
  * `wary`: how easily hard jigging next to it spooks it. `pause`: seconds of stillness it wants before it bites.
+ * `lowLight`: how well it sees a lure's flash in poor light (walleye and burbot hunt at dusk and after dark).
  */
 export const SPECIES = {
   perch: {
@@ -60,6 +61,7 @@ export const SPECIES = {
     wary: 0.45,
     pause: 1.1,
     notice: 3.4,
+    lowLight: 0.9,
     kg: [0.6, 4.2, 1.4],
     power: 0.62,
     stamina: 2.2,
@@ -97,7 +99,7 @@ export const SPECIES = {
     lineShy: 0.45,
     wary: 0.4,
     pause: 0.9,
-    notice: 2.4,
+    notice: 3.2,
     kg: [0.5, 2.4, 1.0],
     power: 0.5,
     stamina: 1.7,
@@ -136,6 +138,7 @@ export const SPECIES = {
     wary: 0.1,
     pause: 1.4,
     notice: 2.2,
+    lowLight: 1,
     kg: [0.6, 3.2, 1.2],
     power: 0.55,
     stamina: 2.0,
